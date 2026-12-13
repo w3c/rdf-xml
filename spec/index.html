@@ -4383,27 +4383,28 @@ to this sequence to give an xsd:string <em>x</em>.</li>
 
     parseLiteral =
       attribute rdf:parseType {
-          "Literal"
+          xsd:string "Literal"
       }
 
     parseResource =
       attribute rdf:parseType {
-          "Resource"
+          xsd:string "Resource"
       }
 
     parseTriple =
       attribute rdf:parseType {
-          "Triple"
+          xsd:string "Triple"
       }
 
     parseCollection =
       attribute rdf:parseType {
-          "Collection"
+          xsd:string "Collection"
       }
 
     parseOther =
       attribute rdf:parseType {
-          xsd:string - ( "Resource" | "Literal" | "Collection" | "Triple" )
+          xsd:string - ( xsd:string "Resource" | xsd:string "Literal" |
+                         xsd:string "Collection" | xsd:string "Triple" )
       }
 
     versionAttr =
