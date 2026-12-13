@@ -4304,7 +4304,8 @@ to this sequence to give an xsd:string <em>x</em>.</li>
                      its:dir | its:version |
                      rdf:Description | rdf:aboutEach | rdf:aboutEachPrefix | rdf:bagID |
                      xml:* ) {
-           idAttr?, (resourceAttr | nodeIdAttr | datatypeAttr )?, xmllang?,
+           idAttr?, (annotationAttr | annotationNodeIDAttr)?,
+           (resourceAttr | nodeIdAttr | datatypeAttr )?, xmllang?,
            xmlbase?, versionAttr?, dirAttr?, itsVersionAttr?, propertyAttr*
        }
 
@@ -4321,6 +4322,16 @@ to this sequence to give an xsd:string <em>x</em>.</li>
     aboutAttr =
       attribute rdf:about {
           IRI
+      }
+
+    annotationAttr =
+      attribute rdf:annotation {
+          IRI
+      }
+
+    annotationNodeIDAttr =
+      attribute rdf:annotationNodeID {
+          IDsymbol
       }
 
     propertyAttr =
@@ -4392,7 +4403,7 @@ to this sequence to give an xsd:string <em>x</em>.</li>
       any
 
     IDsymbol =
-      xsd:NMTOKEN
+      xsd:NCName
 
     any =
       mixed { element * { attribute * { text }*, any }* }
