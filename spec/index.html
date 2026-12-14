@@ -4215,6 +4215,8 @@ to this sequence to give an xsd:string <em>x</em>.</li>
       element rdf:RDF {
          xmllang?,
          xmlbase?,
+         versionAttr?,
+         dirAttr?,
          itsVersionAttr?,
          nodeElementList
     }
@@ -4242,7 +4244,7 @@ to this sequence to give an xsd:string <em>x</em>.</li>
 
     nodeElementContent =
       (idAttr | nodeIdAttr | aboutAttr )?,
-      xmllang?, xmlbase?,
+      xmllang?, xmlbase?, versionAttr?, dirAttr?,
       propertyAttr*, propertyEltList
 
       # It is not possible to say "and not things
@@ -4374,12 +4376,22 @@ to this sequence to give an xsd:string <em>x</em>.</li>
           IRI
       }
 
+    annotationAttr =
+      attribute rdf:annotation {
+          IRI
+      }
+
+    annotationNodeIDAttr =
+      attribute rdf:annotationNodeID {
+          IDsymbol
+      }
+
     propertyAttr =
       attribute * - ( local:* | rdf:RDF | rdf:ID |
                       rdf:annotation | rdf:annotationNodeID |
                       rdf:about | rdf:parseType |
                       rdf:resource | rdf:nodeID | rdf:datatype | rdf:version |
-                      rdf:li | its:dir | | its:version
+                      rdf:li | its:dir | its:version |
                       rdf:Description | rdf:aboutEach |
                       rdf:aboutEachPrefix | rdf:bagID |
                       xml:* ) {
@@ -4426,9 +4438,10 @@ to this sequence to give an xsd:string <em>x</em>.</li>
           text
       }
 
+    # An empty direction clears the inherited value.
     dirAttr =
       attribute its:dir {
-          text
+          xsd:string "ltr" | xsd:string "rtl" | xsd:string ""
       }
 
     itsVersionAttr =
