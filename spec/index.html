@@ -4173,12 +4173,24 @@ to this sequence to give an xsd:string <em>x</em>.</li>
     # and to forbid every other xml:* attribute, element
 
     doc =
-      RDF | nodeElement
+      RDF | topLevelNodeElement
 
     RDF =
       element rdf:RDF {
-         xmllang?, xmlbase?, nodeElementList
+         xmllang?,
+         xmlbase?,
+         versionAttr?,
+         dirAttr?,
+         itsVersionAttr?,
+         nodeElementList
     }
+
+    topLevelNodeElement =
+      element * - ( local:* | rdf:RDF | rdf:ID | rdf:about | rdf:parseType |
+                    rdf:resource | rdf:nodeID | rdf:datatype | rdf:version | rdf:li |
+                    rdf:aboutEach | rdf:aboutEachPrefix | rdf:bagID ) {
+          itsVersionAttr?, nodeElementContent
+      }
 
     nodeElementList =
       nodeElement*
@@ -4189,10 +4201,15 @@ to this sequence to give an xsd:string <em>x</em>.</li>
 
     nodeElement =
       element * - ( local:* | rdf:RDF | rdf:ID | rdf:about | rdf:parseType |
-                    rdf:resource | rdf:nodeID | rdf:datatype | rdf:li |
+                    rdf:resource | rdf:nodeID | rdf:datatype | rdf:version | rdf:li |
                     rdf:aboutEach | rdf:aboutEachPrefix | rdf:bagID ) {
-          (idAttr | nodeIdAttr | aboutAttr )?, xmllang?, xmlbase?, propertyAttr*, propertyEltList
+          nodeElementContent
       }
+
+    nodeElementContent =
+      (idAttr | nodeIdAttr | aboutAttr )?,
+      xmllang?, xmlbase?, versionAttr?, dirAttr?,
+      propertyAttr*, propertyEltList
 
       # It is not possible to say "and not things
       # beginning with _ in the rdf: namespace" in RELAX NG.
@@ -4323,12 +4340,22 @@ to this sequence to give an xsd:string <em>x</em>.</li>
           IRI
       }
 
+    annotationAttr =
+      attribute rdf:annotation {
+          IRI
+      }
+
+    annotationNodeIDAttr =
+      attribute rdf:annotationNodeID {
+          IDsymbol
+      }
+
     propertyAttr =
       attribute * - ( local:* | rdf:RDF | rdf:ID |
                       rdf:annotation | rdf:annotationNodeID |
                       rdf:about | rdf:parseType |
                       rdf:resource | rdf:nodeID | rdf:datatype | rdf:version |
-                      rdf:li | its:dir | | its:version
+                      rdf:li | its:dir | its:version |
                       rdf:Description | rdf:aboutEach |
                       rdf:aboutEachPrefix | rdf:bagID |
                       xml:* ) {
@@ -4375,14 +4402,15 @@ to this sequence to give an xsd:string <em>x</em>.</li>
           text
       }
 
+    # An empty direction clears the inherited value.
     dirAttr =
       attribute its:dir {
-          text
+          xsd:string "ltr" | xsd:string "rtl" | xsd:string ""
       }
 
     itsVersionAttr =
       attribute its:version {
-          text
+          xsd:string "2.0"
       }
 
     IRI =
